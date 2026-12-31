@@ -6,12 +6,12 @@ import {
   ChevronRight,
   Compass,
   Crosshair,
-  Globe2,
   Loader2,
   MapPin,
   Siren,
   Users,
 } from 'lucide-react';
+import { PrithviLogo } from '../brand/PrithviLogo';
 import { usePrithvi } from '../../context/PrithviContext';
 import { useAutoLocation } from '../../hooks/useAutoLocation';
 import type { UserRole } from '../../types/prithvi';
@@ -149,33 +149,56 @@ export function LoginPage() {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#050A14] text-slate-100 flex items-center justify-end">
-      {/* Single unified, sharp twilight panorama of Cuttack & Odisha heritage */}
-      <div className="fixed inset-0 z-0" aria-hidden="true">
+      {/* Single unified, sharp twilight panorama of Cuttack & Odisha heritage (never crops top/bottom on desktop) */}
+      <div className="fixed inset-0 z-0 overflow-hidden bg-[#050A14]" aria-hidden="true">
         {imgFailed ? (
           <div className="w-full h-full bg-gradient-to-br from-[#060A14] via-[#101C33] to-[#1D1A18]" />
         ) : (
-          <img
-            src={heritagePanorama}
-            alt="Unified twilight panorama of Cuttack and Odisha heritage featuring Lord Balabhadra, Devi Subhadra, Lord Jagannath, Barabati Fort, Ravenshaw University clocktower, Dhabaleswar suspension bridge, Puri Jagannath Temple, Konark Sun Temple, Chilika Lagoon, smiling Odissi dancers, and traditional instruments"
-            decoding="async"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover object-[22%_center] lg:object-left"
-          />
+          <>
+            {/* Ambient dusk hue layer fills any ultrawide margin seamlessly behind the right login card */}
+            <img
+              src={heritagePanorama}
+              alt=""
+              decoding="async"
+              className="hidden sm:block absolute inset-0 w-full h-full object-cover object-right opacity-40 blur-2xl scale-110"
+            />
+            {/* Primary razor-sharp panorama: full 100% height on tablet/laptop/desktop so top arch and bottom drums are never cut */}
+            <img
+              src={heritagePanorama}
+              alt="Unified twilight panorama of Cuttack and Odisha heritage featuring Lord Balabhadra, Devi Subhadra, Lord Jagannath, Barabati Fort, Ravenshaw University clocktower, Dhabaleswar suspension bridge, Puri Jagannath Temple, Konark Sun Temple, Chilika Lagoon, smiling Odissi dancers, and traditional instruments"
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              className="sm:hidden absolute inset-0 w-full h-full object-cover object-[22%_center]"
+            />
+            <img
+              src={heritagePanorama}
+              alt="Unified twilight panorama of Cuttack and Odisha heritage featuring Lord Balabhadra, Devi Subhadra, Lord Jagannath, Barabati Fort, Ravenshaw University clocktower, Dhabaleswar suspension bridge, Puri Jagannath Temple, Konark Sun Temple, Chilika Lagoon, smiling Odissi dancers, and traditional instruments"
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              style={{
+                maskImage: 'linear-gradient(to right, #000 0%, #000 84%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to right, #000 0%, #000 84%, transparent 100%)',
+              }}
+              className="hidden sm:block absolute top-0 left-0 h-full w-auto max-w-none"
+            />
+          </>
         )}
         {/* Subtle directional scrim strictly behind the right-side login card */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to left, rgba(5, 10, 20, 0.86) 0%, rgba(5, 10, 20, 0.48) 28%, rgba(5, 10, 20, 0.08) 54%, rgba(5, 10, 20, 0) 76%)',
+              'linear-gradient(to left, rgba(5, 10, 20, 0.88) 0%, rgba(5, 10, 20, 0.50) 24%, rgba(5, 10, 20, 0.08) 46%, rgba(5, 10, 20, 0) 64%)',
           }}
         />
       </div>
 
-      {/* Subtle bottom-right attribution clear of all monuments & dancers */}
-      <div className="hidden md:block fixed bottom-4 right-5 xl:right-8 z-10 text-[11px] font-medium text-slate-300/80 tracking-wide">
-        Barabati Fort · Ravenshaw University · Dhabaleswar · Puri · Konark · Chilika
-      </div>
+      {/* Subtle bottom-right attribution clear of all monuments, dancers & Step 2 form */}
+      {selectedPortal === null && (
+        <div className="hidden md:block fixed bottom-4 right-5 xl:right-8 z-10 text-[11px] font-medium text-slate-300/80 tracking-wide pointer-events-none">
+          Barabati Fort · Ravenshaw University · Dhabaleswar · Puri · Konark · Chilika
+        </div>
+      )}
 
       {/* Far-right side-aligned login card with standalone One-Tap SOS & I Am Lost controls above it */}
       <main className="relative z-10 w-full flex items-center justify-end p-4 sm:p-5 lg:pr-6 xl:pr-8">
@@ -228,15 +251,7 @@ export function LoginPage() {
             {/* Brand mark */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 transition-colors ${
-                    selectedPortal === 'citizen'
-                      ? 'bg-amber-500/15 border-amber-400/40 text-amber-300'
-                      : 'bg-sky-500/15 border-sky-400/40 text-sky-300'
-                  }`}
-                >
-                  <Globe2 className="w-5 h-5" />
-                </div>
+                <PrithviLogo className="w-10 h-10 shrink-0 drop-shadow-[0_4px_12px_rgba(14,165,233,0.28)]" />
                 <div>
                   <h1 className="text-xl font-bold tracking-tight text-white leading-none">
                     PRITHVI

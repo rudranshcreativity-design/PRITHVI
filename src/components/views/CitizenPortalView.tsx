@@ -8,7 +8,6 @@ import {
   Compass,
   Crosshair,
   Droplets,
-  Globe2,
   Home,
   Loader2,
   LogOut,
@@ -28,6 +27,7 @@ import { IconVoiceReportForm, REPORT_CATEGORY_TILES } from '../citizen/IconVoice
 import { REGIONAL_LANGUAGES } from '../assistant/AiAssistantDrawer';
 import { CitySearchControl } from '../emergency/CitySearchControl';
 import { SeverityText } from '../layout/DataBadge';
+import { PrithviLogo } from '../brand/PrithviLogo';
 import type { ReportCategory } from '../../types/prithvi';
 import { CITIZEN_PORTAL_THEME } from '../../lib/data/sectionThemes';
 import {
@@ -258,9 +258,7 @@ export function CitizenPortalView() {
       {/* Clean frosted citizen top bar */}
       <header className="sticky top-0 z-30 h-14 bg-[#060B16]/82 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
-            <Globe2 className="w-4 h-4" />
-          </div>
+          <PrithviLogo className="w-8 h-8 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-semibold text-white leading-none truncate">PRITHVI Citizen</div>
             <div className="text-[10px] text-slate-300 mt-0.5 truncate">

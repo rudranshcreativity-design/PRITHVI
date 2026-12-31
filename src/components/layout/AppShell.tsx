@@ -9,7 +9,6 @@ import {
   ChevronDown,
   ChevronRight,
   Cpu,
-  Globe2,
   Leaf,
   LogOut,
   Map as MapIcon,
@@ -37,6 +36,7 @@ const SHORT_ROLE_LABELS: Record<UserRole, string> = {
   research_viewer: 'Viewer',
 };
 import { AuthModal } from '../auth/AuthModal';
+import { PrithviLogo } from '../brand/PrithviLogo';
 import { SeverityText } from './DataBadge';
 
 const SECTION_ICONS: Record<NavSectionId, React.ReactNode> = {
@@ -186,9 +186,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           onClick={() => handleNavClick('command-centre')}
           className="flex items-center gap-2.5 text-left min-w-0"
         >
-          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/35 flex items-center justify-center text-sky-400 shrink-0">
-            <Globe2 className="w-4 h-4" />
-          </div>
+          <PrithviLogo className="w-8 h-8 shrink-0" />
           <div className="min-w-0">
             <div className="text-sm font-semibold tracking-wide text-slate-50 leading-none">
               PRITHVI

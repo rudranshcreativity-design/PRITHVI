@@ -5,8 +5,16 @@
   "start_url": "/?portal=citizen",
   "display": "standalone",
   "background_color": "#060A13",
-  "theme_color": "#E11D48",
+  "theme_color": "#070D1B",
   "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
   "shortcuts": [
     {
       "name": "One-Step SOS Emergency",

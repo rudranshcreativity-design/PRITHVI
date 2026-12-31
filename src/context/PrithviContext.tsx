@@ -384,7 +384,8 @@ export function PrithviProvider({ children }: { children: React.ReactNode }) {
       } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
         friendly = 'Google sign-in was closed before finishing. Try again or create an account below.';
       } else if (code === 'auth/unauthorized-domain') {
-        friendly = 'Google sign-in is not yet authorized on this domain. Create an account below to enter right away.';
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        friendly = `Google sign-in is not authorized for "${host}" yet. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains, or create an account below.`;
       } else if (code === 'auth/operation-not-supported-in-this-environment') {
         friendly = 'Google popup sign-in is blocked in this embedded preview. Create an account below to enter.';
       } else if (code === 'auth/network-request-failed') {
