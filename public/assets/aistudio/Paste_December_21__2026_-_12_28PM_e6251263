@@ -1,0 +1,1367 @@
+# MASTER BUILD PROMPT: PRITHVI
+## Build a Complete Advanced AI-Driven Multi-Hazard, Geospatial, Environmental and Infrastructure Resilience Intelligence Platform
+
+Act as a world-class multidisciplinary team consisting of:
+- Principal software architect
+- Senior full-stack developer
+- AI/ML engineer
+- Geospatial intelligence engineer
+- Disaster risk scientist
+- Mathematical modelling researcher
+- Digital twin architect
+- Transportation optimization engineer
+- Environmental data scientist
+- UI/UX designer
+- Cybersecurity engineer
+
+Your task is to DESIGN, DEVELOP AND IMPLEMENT a complete, functional, sophisticated web-based platform called PRITHVI.
+
+Do not create only a landing page, visual mockup, static dashboard, or presentation website.
+
+Build an integrated working software platform with interconnected modules, operational dashboards, maps, simulations, mathematical engines, database persistence, role-based authentication, reports, notifications, analytics, and interactive controls.
+
+The application should look and feel like a sophisticated disaster intelligence command centre used by a national disaster management authority, research institution, smart city administration, and emergency response organization.
+
+---
+
+# 1. PROJECT IDENTITY
+
+Project name: PRITHVI
+
+Full form:
+
+Predictive Resilience through Intelligent Threat-Hazard analysis, Vulnerability mapping and Intervention – An Integrated AI-Driven Multi-Hazard, Geospatial and Environmental Resilience Intelligence System.
+
+Tagline:
+"Predict. Protect. Prepare. Rebuild."
+
+Core mission:
+
+Develop an intelligent, continuously updating planetary and community resilience system capable of identifying environmental threats, predicting hazards, analysing vulnerabilities, simulating disaster scenarios, optimizing emergency responses, coordinating citizens and authorities, and supporting infrastructure recovery.
+
+PRITHVI must integrate:
+
+1. Artificial Intelligence
+2. Machine Learning
+3. Geospatial Intelligence
+4. Mathematical and Physics-Informed Modelling
+5. Advanced 4D Digital Twin
+6. Multi-Hazard Intelligence
+7. Environmental Monitoring
+8. Infrastructure Resilience
+9. Self-Healing Software Architecture
+10. Citizen Intelligence Network
+11. Emergency Transportation Optimization
+12. Hospital and Healthcare Coordination
+13. Urban and Rural Resilience
+14. Predictive Risk Analytics
+15. Decision Support and Recovery Management
+
+The system should demonstrate a realistic, technically sophisticated prototype while keeping the physical hardware implementation compatible with a student prototype budget below ₹10,000.
+
+# 2. DESIGN AND BRAND IDENTITY
+
+Create a premium, futuristic, professional scientific interface.
+
+Design references:
+- NASA Earth observation dashboards
+- Google Earth
+- Palantir-style intelligence platforms
+- Advanced GIS command centres
+- Modern Apple interface design
+- Professional emergency operation centres
+
+Visual identity:
+- Deep midnight navy background
+- Earth-inspired blue and teal
+- Green for safe conditions
+- Amber for warnings
+- Red for critical threats
+- White and subtle grey typography
+- Subtle glassmorphism
+- Professional scientific data visualization
+- High-quality geographical maps
+- Smooth animations and transitions
+
+Use a modern, highly readable typography system.
+
+Avoid:
+- Generic AI-generated website layouts
+- Excessive gradients
+- Cartoon graphics
+- Oversized empty hero sections
+- Unnecessary decorative elements
+- Fake charts that do not respond to data
+- Repeated card layouts everywhere
+
+Build a responsive desktop-first command centre that also works perfectly on tablets and mobile devices.
+
+Create a consistent navigation system throughout the application.
+
+# 3. APPLICATION ARCHITECTURE
+
+Build a complete application with the following architecture.
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+- Recharts or equivalent interactive chart library
+- Leaflet or MapLibre for GIS mapping
+
+Backend:
+- Supabase
+- PostgreSQL
+- Supabase authentication
+- Supabase Storage
+- Row Level Security
+- Database functions
+- Edge Functions where appropriate
+- Realtime subscriptions for live updates
+
+Geospatial:
+- Leaflet / MapLibre
+- OpenStreetMap base maps
+- GeoJSON
+- Spatial data layers
+- PostGIS where available
+
+AI and mathematical computation:
+- Modular Python-compatible computation service architecture where required
+- TypeScript-based working mathematical engine for the initial browser/server implementation
+- External AI integration through secure server-side functions
+- Configurable external API providers
+
+Important:
+Never expose API keys in frontend code.
+
+If an external service or API key is unavailable, implement a functional demonstration engine with clearly labelled simulated data. Never claim that simulated data is live satellite, weather, GPS, hospital, traffic or government data.
+
+Design the application so that real data providers can be connected later without rewriting the application.
+
+# 4. GLOBAL APPLICATION NAVIGATION
+
+Create a persistent professional sidebar with the following sections.
+
+A. OVERVIEW
+- Command Centre
+- Global Resilience Overview
+- Situation Intelligence
+
+B. HAZARD INTELLIGENCE
+- Multi-Hazard Monitoring
+- Weather and Climate Intelligence
+- Flood Intelligence
+- Cyclone Intelligence
+- Earthquake Intelligence
+- Landslide Intelligence
+- Fire and Heatwave Intelligence
+- Pollution Intelligence
+- Cascading Hazard Analysis
+
+C. GEOSPATIAL INTELLIGENCE
+- Live GIS Map
+- Vulnerability Mapping
+- Critical Infrastructure Mapping
+- Population Exposure
+- Risk Heatmaps
+- 4D Digital Twin
+
+D. MATHEMATICAL INTELLIGENCE
+- PMIE Dashboard
+- Bayesian Evidence Fusion
+- Kalman Filtering
+- Physics-Informed Modelling
+- Monte Carlo Simulation
+- Network and Graph Analytics
+- Uncertainty Analysis
+
+E. RESILIENCE OPERATIONS
+- Emergency Response
+- Ambulance Route Optimizer
+- Evacuation Planner
+- Hospital Coordination
+- Shelter Management
+- Infrastructure Monitoring
+- Self-Healing and Recovery
+
+F. CITIZEN INTELLIGENCE
+- Citizen Reports
+- Community Risk Intelligence
+- Report Verification
+- Public Safety Alerts
+
+G. ENVIRONMENT
+- Air Quality
+- Water Quality
+- Biodiversity
+- Land and Forest Monitoring
+- Climate Risk
+- Waste and Pollution
+
+H. ANALYTICS
+- Risk Forecasting
+- Resilience Index
+- Statistical Analysis
+- Simulation Laboratory
+- Research Reports
+
+I. ADMINISTRATION
+- User Management
+- Data Management
+- Sensor Management
+- Alert Configuration
+- Audit Logs
+- System Health
+- Settings
+
+Every navigation item must open a functioning page. Do not create dead navigation links.
+
+# 5. COMMAND CENTRE — MAIN DASHBOARD
+
+Create a sophisticated command centre.
+
+Top information bar:
+- Current date and time
+- Selected geographical region
+- Data synchronization status
+- System operational status
+- Notification centre
+- User profile
+
+Main KPI indicators:
+- Total monitored geographical regions
+- Active hazards
+- Critical risk zones
+- Population potentially exposed
+- Infrastructure vulnerability index
+- Emergency response readiness
+- Verified citizen reports
+- Active emergency incidents
+
+Main dashboard sections:
+
+1. Live geographical intelligence map.
+2. Active hazard alerts.
+3. Regional risk distribution.
+4. Hazard probability trends.
+5. Population exposure analytics.
+6. Critical infrastructure vulnerability.
+7. Environmental conditions.
+8. Emergency response status.
+9. Hospital capacity overview.
+10. Digital twin status.
+11. Mathematical engine status.
+12. Self-healing system health.
+
+All indicators must be connected to application data.
+
+Provide date range filters, geographical filters and hazard category filters.
+
+Include an integrated incident timeline.
+
+# 6. ADVANCED MULTI-HAZARD INTELLIGENCE ENGINE
+
+Develop an integrated hazard monitoring and assessment system.
+
+Support:
+
+- Floods
+- Flash floods
+- Cyclones
+- Storm surges
+- Heavy rainfall
+- Earthquakes
+- Landslides
+- Droughts
+- Heatwaves
+- Wildfires
+- Lightning
+- Extreme weather
+- Air pollution
+- Water contamination
+- Coastal erosion
+- Industrial hazards
+
+For every hazard, provide:
+
+- Hazard identification
+- Geographic location
+- Severity classification
+- Probability estimate
+- Exposure analysis
+- Vulnerability assessment
+- Potential consequences
+- Risk score
+- Forecast timeline
+- Warning level
+- Recommended intervention
+
+Develop a unified risk assessment model.
+
+Use a transparent normalized risk model such as:
+
+Risk = Hazard Probability × Exposure × Vulnerability × Consequence
+
+Normalize each input and document the weighting assumptions.
+
+Do not present the result as a scientifically validated universal probability.
+
+Develop hazard-specific models rather than using one generic model for all disasters.
+
+Create a hazard intelligence interface with:
+- Interactive maps
+- Risk heatmaps
+- Historical trends
+- Forecast curves
+- Hazard comparison
+- Regional rankings
+- Warning thresholds
+- Scenario analysis
+
+# 7. CASCADING AND COMPOUND HAZARD INTELLIGENCE
+
+This is a core advanced feature.
+
+Disasters can trigger other disasters.
+
+Build a Cascading Hazard Analysis Engine.
+
+Examples:
+
+Cyclone → Extreme rainfall → Urban flooding → Power failure → Communication disruption → Hospital disruption.
+
+Earthquake → Structural damage → Fire → Road blockage → Emergency access failure.
+
+Heavy rainfall → Landslide → Road closure → Village isolation → Delayed medical assistance.
+
+Heatwave → Water shortage → Electricity demand increase → Power infrastructure stress → Healthcare emergencies.
+
+Implement:
+
+- Hazard dependency graph
+- Event propagation model
+- Multi-hazard interaction matrix
+- Temporal event sequencing
+- Secondary hazard probability
+- Infrastructure dependency analysis
+- Cascading impact estimation
+
+Visualize the propagation using an interactive node-and-edge graph.
+
+Allow users to create their own hypothetical cascading disaster scenarios.
+
+# 8. ADVANCED 4D GEOSPATIAL DIGITAL TWIN
+
+Develop a sophisticated 4D Digital Twin of a selected geographical region.
+
+The fourth dimension represents time.
+
+The digital twin should combine:
+
+1. Spatial representation
+2. Environmental conditions
+3. Infrastructure information
+4. Population exposure
+5. Hazard states
+6. Temporal evolution
+
+Features:
+
+- Interactive geographical map
+- Multiple geographical layers
+- Terrain and elevation visualization
+- Water bodies and drainage networks
+- Roads and transportation
+- Buildings and settlements
+- Hospitals and emergency facilities
+- Schools and public infrastructure
+- Rivers and floodplains
+- Forests and agricultural areas
+- Population exposure zones
+
+Develop a time-based simulation slider.
+
+Users should be able to move between:
+
+- Historical conditions
+- Current recorded conditions
+- Hypothetical future scenarios
+
+Implement synchronized visualization of changing geographical risk.
+
+Provide:
+- Before-disaster visualization
+- During-disaster visualization
+- Post-disaster visualization
+- Infrastructure damage overlays
+- Flood expansion visualization
+- Population exposure changes
+- Emergency route changes
+- Infrastructure recovery timeline
+
+Create an interactive 2D map initially, with a modular architecture allowing future 3D terrain and building visualization.
+
+Do not fake real satellite imagery or claim a fully surveyed digital twin when using sample data.
+
+# 9. PRITHVI MATHEMATICAL INTELLIGENCE ENGINE (PMIE)
+
+This is one of the most important scientific modules.
+
+Create a dedicated mathematical intelligence engine that verifies, refines and analyses hazard predictions using mathematical and physics-informed approaches.
+
+It must not simply display mathematical formulas. Implement functional calculations with user-adjustable inputs.
+
+## 9.1 Bayesian Evidence Fusion
+
+Combine multiple independent evidence sources.
+
+Example inputs:
+- Rainfall
+- River water level
+- Soil moisture
+- Terrain elevation
+- Historical flooding
+- Citizen reports
+- Forecast information
+
+Use Bayesian updating:
+
+P(H|E) = P(E|H)P(H) / P(E)
+
+Show:
+- Prior probability
+- Evidence likelihood
+- Posterior probability
+- Confidence level
+- Contribution of each evidence source
+
+Account for correlated evidence to avoid double-counting.
+
+## 9.2 Kalman Filtering
+
+Use Kalman filtering to estimate changing environmental states.
+
+Possible applications:
+- River water-level estimation
+- Rainfall trend smoothing
+- Temperature estimation
+- Sensor noise reduction
+- Environmental condition tracking
+
+Implement:
+- Prediction step
+- Measurement update
+- State estimate
+- Error covariance
+- Innovation/residual
+
+Display raw measurements versus filtered measurements.
+
+## 9.3 Differential Equations and PDE Modelling
+
+Create physics-informed mathematical models.
+
+Flood propagation example:
+
+∂h/∂t + ∇·(hu) = R - I
+
+Where:
+- h = water depth
+- u = flow velocity
+- R = rainfall contribution
+- I = infiltration
+
+Implement a simplified numerical model for water accumulation and movement using a configurable grid or simplified drainage network.
+
+Other possible models:
+- Heat diffusion
+- Pollutant transport
+- Soil moisture dynamics
+- Population exposure over time
+
+Clearly distinguish simplified prototype equations from validated engineering-grade hydrological models.
+
+## 9.4 Monte Carlo Simulation
+
+Run multiple simulations using variable parameters.
+
+Example:
+- Rainfall uncertainty
+- River level uncertainty
+- Soil infiltration uncertainty
+- Infrastructure failure probability
+
+Show:
+- Number of simulations
+- Probability distributions
+- Expected outcome
+- Median outcome
+- 5th and 95th percentiles
+- Sensitivity analysis
+
+Allow the user to modify parameters and rerun simulations.
+
+## 9.5 Graph Theory and Network Flow Optimization
+
+Model:
+- Road networks
+- Drainage networks
+- Emergency service networks
+- Hospital accessibility
+- Critical infrastructure dependencies
+
+Implement:
+- Dijkstra shortest-path algorithm
+- A* pathfinding
+- Weighted graph analysis
+- Network centrality
+- Connectivity analysis
+- Flow capacity assessment
+- Critical node identification
+
+Road weights must account for:
+- Distance
+- Travel time
+- Flood depth
+- Road closure
+- Damage
+- Congestion
+- Emergency priority
+
+## 9.6 Mathematical Verification Dashboard
+
+Show how multiple mathematical methods contribute to an assessment.
+
+For each result display:
+- Input data
+- Method used
+- Output
+- Uncertainty
+- Model limitations
+- Calculation explanation
+
+Build an interactive Mathematical Laboratory where users can experiment with models.
+
+# 10. SELF-HEALING AND INFRASTRUCTURE REGENERATION SYSTEM
+
+Develop a self-healing architecture at two levels.
+
+## Level 1: Software Self-Healing
+
+Build a system capable of identifying and responding to software and data-service failures.
+
+Features:
+- Service health monitoring
+- API availability checks
+- Data synchronization monitoring
+- Sensor heartbeat monitoring
+- Failed task detection
+- Retry mechanisms
+- Queue recovery
+- Data validation
+- Backup verification
+- Fault logging
+- Recovery event history
+
+Develop a recovery state machine:
+
+NORMAL → DEGRADED → FAULT DETECTED → RECOVERY ATTEMPT → VERIFIED RECOVERY → NORMAL
+
+If automatic recovery fails:
+
+RECOVERY FAILED → HUMAN ADMINISTRATOR INTERVENTION
+
+Provide a Self-Healing Control Centre showing:
+- Service status
+- Last heartbeat
+- Detected faults
+- Recovery attempts
+- Recovery success rate
+- Downtime
+- Incident history
+
+Use safe retry limits and administrator approval for destructive operations.
+
+## Level 2: Infrastructure Regeneration Intelligence
+
+This module must analyse physical infrastructure recovery.
+
+Monitor hypothetical or recorded damage to:
+- Roads
+- Bridges
+- Drainage
+- Electricity networks
+- Water supply
+- Hospitals
+- Schools
+- Communication facilities
+
+Provide:
+- Damage assessment
+- Infrastructure priority ranking
+- Recovery cost estimation
+- Resource allocation
+- Repair sequence optimization
+- Restoration progress
+- Infrastructure resilience score
+
+Include human approval before actual recovery actions.
+
+The software must recommend and coordinate recovery; it must not claim to physically repair infrastructure.
+
+# 11. CITIZEN INTELLIGENCE AND COMMUNITY REPORTING
+
+Build a comprehensive citizen reporting module.
+
+Citizens should be able to submit:
+
+- Flood reports
+- Road blockages
+- Fallen trees
+- Damaged buildings
+- Landslides
+- Fire incidents
+- Water contamination
+- Power outages
+- Missing emergency facilities
+- Medical emergencies
+- Environmental hazards
+
+Each report should support:
+
+- Report category
+- Description
+- Geographical location
+- GPS coordinates where permission is granted
+- Image upload
+- Timestamp
+- Severity
+- Anonymous reporting option
+- Contact information when voluntarily provided
+
+Build a map-based reporting interface.
+
+## Intelligent Report Verification
+
+Implement a verification pipeline:
+
+REPORT SUBMITTED
+→ INPUT VALIDATION
+→ LOCATION VALIDATION
+→ DUPLICATE DETECTION
+→ CROSS-REFERENCE WITH OTHER REPORTS
+→ CONFIDENCE SCORING
+→ ADMIN / AUTHORITY REVIEW
+→ VERIFIED / REJECTED / NEEDS MORE INFORMATION
+
+Use:
+- Spatial proximity
+- Temporal similarity
+- Report category
+- Description similarity
+- Image metadata where available
+- Independent corroboration
+
+Do not treat AI-generated confidence as proof.
+
+Create citizen report statuses:
+- Submitted
+- Under verification
+- Verified
+- Forwarded to authority
+- Action initiated
+- Resolved
+- Rejected
+
+Provide feedback and status tracking.
+
+Protect user privacy and do not publicly expose sensitive personal information.
+
+# 12. URBAN AND RURAL RESILIENCE INTELLIGENCE
+
+Create separate analytical views for urban and rural environments.
+
+## Urban resilience
+
+Assess:
+- Population density
+- Traffic congestion
+- Flood-prone roads
+- Drainage capacity
+- Building exposure
+- Critical infrastructure
+- Emergency accessibility
+- Hospital accessibility
+- Power and water dependencies
+- Heat island exposure
+- Evacuation capacity
+
+## Rural resilience
+
+Assess:
+- Village accessibility
+- Agricultural vulnerability
+- River and flood exposure
+- Landslide exposure
+- Rural road connectivity
+- Drinking water availability
+- Healthcare accessibility
+- School accessibility
+- Communication connectivity
+- Shelter accessibility
+- Agricultural livelihood disruption
+
+Create comparative resilience indicators.
+
+Provide village-level and ward-level risk visualization where appropriate data exists.
+
+# 13. INTELLIGENT AMBULANCE ROUTE OPTIMIZATION
+
+Develop an advanced emergency transportation system.
+
+Allow authorized users to:
+- Select an emergency location
+- Select a hospital
+- View available routes
+- Compare route distance and estimated time
+- Identify road closures
+- Identify flood-affected roads
+- Identify traffic congestion
+- Prioritize emergency vehicles
+
+The route optimizer must consider:
+
+1. Road distance
+2. Estimated travel time
+3. Road capacity
+4. Traffic congestion
+5. Flood depth
+6. Road damage
+7. Temporary road closures
+8. Bridge restrictions
+9. Emergency priority
+
+Use graph-based routing with weighted edges.
+
+Support:
+- Dijkstra
+- A*
+- Alternative route generation
+- Dynamic route re-evaluation
+- Route disruption alerts
+
+Provide a clear visual explanation of why one route is preferred.
+
+Use actual road network data when available.
+
+Use a routing provider such as OSRM or another configurable routing API.
+
+If live traffic data is unavailable, label traffic information as simulated or unavailable. Do not claim that a route is live-traffic optimized without a live traffic provider.
+
+# 14. HOSPITAL AND EMERGENCY HEALTHCARE COORDINATION
+
+Create a hospital coordination module.
+
+Hospital profile:
+- Hospital name
+- Location
+- Contact details
+- Emergency department availability
+- Bed capacity
+- Available beds
+- ICU capacity
+- Ambulance availability
+- Medical services
+- Emergency status
+
+Implement:
+- Nearest suitable hospital identification
+- Emergency destination recommendation
+- Hospital capacity dashboard
+- Patient transfer coordination
+- Emergency incident tracking
+- Hospital accessibility assessment
+- Route-to-hospital visualization
+
+Allow hospital administrators to update their own operational information.
+
+Do not expose patient medical records publicly.
+
+Use sample hospital records in demo mode and label them clearly.
+
+# 15. EVACUATION AND SHELTER MANAGEMENT
+
+Build a dedicated evacuation planner.
+
+Features:
+- Identify affected areas
+- Estimate exposed population
+- Locate shelters
+- Analyse shelter capacity
+- Identify accessible routes
+- Generate evacuation zones
+- Prioritize vulnerable populations using aggregated, privacy-preserving data
+- Estimate evacuation demand
+- Identify road bottlenecks
+
+Show:
+- Evacuation map
+- Shelter locations
+- Shelter capacity
+- Route alternatives
+- Potentially isolated settlements
+- Evacuation progress
+
+Provide scenario-based evacuation simulations.
+
+# 16. ENVIRONMENTAL INTELLIGENCE SYSTEM
+
+Develop a dedicated environmental monitoring and analysis module.
+
+Air quality:
+- AQI
+- PM2.5
+- PM10
+- NO2
+- SO2
+- O3
+- CO
+
+Water quality:
+- pH
+- Turbidity
+- Temperature
+- Dissolved oxygen
+- Conductivity
+- Contamination indicators
+
+Climate:
+- Temperature trends
+- Rainfall trends
+- Extreme weather
+- Heatwave exposure
+- Drought conditions
+- Climate vulnerability
+
+Biodiversity:
+- Forest coverage
+- Habitat fragmentation
+- Protected areas
+- Land-use changes
+- Ecosystem vulnerability
+
+Pollution and waste:
+- Plastic pollution
+- Industrial pollution
+- Water contamination
+- Waste accumulation
+- Pollution hotspots
+
+Create:
+- Environmental risk map
+- Historical trend analysis
+- Threshold-based alerts
+- Geographic comparisons
+- Environmental resilience score
+
+Clearly indicate the source and freshness of environmental observations.
+
+# 17. CLIMATE CHANGE AND LONG-TERM RESILIENCE
+
+Create a long-term climate risk assessment module.
+
+Analyse:
+- Temperature anomalies
+- Rainfall variability
+- Extreme weather frequency
+- Drought vulnerability
+- Flood exposure
+- Coastal vulnerability
+- Ecosystem stress
+- Infrastructure exposure
+
+Include scenario comparisons.
+
+Create a 1.5°C climate challenge dashboard that explains the implications of global temperature rise and local climate vulnerability.
+
+Do not represent hypothetical scenarios as official climate projections.
+
+# 18. ADVANCED RESILIENCE INDEX
+
+Develop a transparent composite resilience index.
+
+Potential dimensions:
+
+- Hazard exposure
+- Infrastructure strength
+- Environmental stability
+- Healthcare accessibility
+- Emergency preparedness
+- Transportation connectivity
+- Community preparedness
+- Recovery capacity
+
+Allow users to adjust weights.
+
+Display:
+- Overall resilience score
+- Component scores
+- Regional comparison
+- Historical changes
+- Improvement opportunities
+
+Document the formula, normalization method and assumptions.
+
+# 19. SIMULATION LABORATORY
+
+Create a dedicated interactive disaster simulation laboratory.
+
+Users should be able to construct hypothetical events.
+
+Examples:
+
+Scenario A:
+Heavy rainfall over an urban area.
+
+Scenario B:
+Cyclone approaching a coastal region.
+
+Scenario C:
+Earthquake affecting an urban settlement.
+
+Scenario D:
+Flooding combined with power failure and road disruption.
+
+Scenario E:
+Heatwave combined with water shortage.
+
+Scenario F:
+Landslide isolating rural communities.
+
+For each scenario allow adjustment of:
+- Geographic location
+- Hazard type
+- Intensity
+- Duration
+- Environmental conditions
+- Infrastructure condition
+- Population exposure
+- Emergency resources
+
+Generate:
+- Risk maps
+- Potentially exposed population
+- Infrastructure impact
+- Secondary hazard analysis
+- Emergency route changes
+- Hospital accessibility changes
+- Recovery requirements
+
+Provide a time-based simulation interface.
+
+Clearly identify every simulated result as a scenario, not a real forecast.
+
+# 20. ALERT AND EARLY WARNING SYSTEM
+
+Implement a configurable alert engine.
+
+Alert categories:
+- Informational
+- Advisory
+- Watch
+- Warning
+- Critical
+
+Features:
+- Geographical targeting
+- Hazard-specific thresholds
+- Alert history
+- Acknowledgement
+- Notification status
+- Escalation workflow
+- Authority approval
+
+Use in-app notifications and configurable email integration.
+
+Provide a simulated notification mode for demonstration.
+
+Never automatically issue official public emergency warnings without an authorized human approval process.
+
+# 21. DATA MANAGEMENT AND SENSOR INTEGRATION
+
+Build a data integration architecture.
+
+Support:
+- Weather data
+- Rainfall data
+- River-level data
+- GIS layers
+- Environmental data
+- Satellite-derived datasets
+- Road network data
+- Infrastructure records
+- Citizen reports
+- IoT sensor readings
+
+Provide a Sensor Management dashboard.
+
+Potential prototype hardware:
+- ESP32
+- Rainfall sensor
+- Water-level sensor
+- Temperature and humidity sensor
+- Soil moisture sensor
+
+Keep the physical hardware prototype optional and inexpensive.
+
+The application must function without hardware.
+
+Include:
+- Sensor registration
+- Sensor ID
+- Geographic coordinates
+- Last heartbeat
+- Reading history
+- Calibration information
+- Data quality status
+- Fault detection
+
+Create a documented API endpoint structure for future ESP32 integration.
+
+# 22. ANALYTICS AND RESEARCH REPORTING
+
+Build an advanced analytics module.
+
+Provide:
+- Hazard frequency charts
+- Risk distribution
+- Population exposure
+- Infrastructure damage analysis
+- Environmental trends
+- Response efficiency
+- Recovery performance
+- Resilience comparisons
+- Model uncertainty
+
+Allow exporting:
+- PDF reports
+- CSV datasets
+- Regional risk reports
+- Incident summaries
+- Simulation reports
+- Infrastructure assessments
+
+Every report must include:
+- Generation date
+- Geographic scope
+- Data source
+- Methodology
+- Assumptions
+- Model limitations
+
+# 23. USER ROLES AND ACCESS CONTROL
+
+Implement authentication and role-based permissions.
+
+Roles:
+
+1. Super Administrator
+2. Disaster Management Authority
+3. Government / District Administrator
+4. Emergency Response Team
+5. Hospital Administrator
+6. Environmental Researcher
+7. Citizen
+8. Research Viewer
+
+Each role must have appropriate permissions.
+
+Examples:
+
+Super Administrator:
+Full system configuration, user management, monitoring and auditing.
+
+Disaster Management Authority:
+Hazard intelligence, alerts, regional analysis, response coordination and reports.
+
+District Administrator:
+District-level monitoring, incident management and resource coordination.
+
+Emergency Response:
+Ambulance routes, incident response and evacuation coordination.
+
+Hospital Administrator:
+Hospital capacity, emergency availability and medical coordination.
+
+Environmental Researcher:
+Environmental analytics, climate data and scientific models.
+
+Citizen:
+Submit reports, view public information and track their reports.
+
+Research Viewer:
+Read-only access to approved scientific dashboards.
+
+Use secure authentication, protected routes and database-level access control.
+
+# 24. DATABASE DESIGN
+
+Create a properly normalized PostgreSQL database.
+
+Suggested tables:
+
+- profiles
+- roles
+- user_permissions
+- geographical_regions
+- hazard_events
+- hazard_observations
+- hazard_predictions
+- hazard_scenarios
+- hazard_dependencies
+- risk_assessments
+- environmental_observations
+- infrastructure_assets
+- infrastructure_damage
+- citizen_reports
+- report_evidence
+- report_verifications
+- emergency_incidents
+- hospitals
+- hospital_capacity
+- ambulances
+- road_networks
+- road_conditions
+- emergency_routes
+- shelters
+- shelter_capacity
+- evacuation_plans
+- sensors
+- sensor_readings
+- mathematical_models
+- model_runs
+- simulation_runs
+- alerts
+- notifications
+- recovery_tasks
+- service_health
+- system_faults
+- audit_logs
+- data_sources
+
+Implement:
+- Foreign key constraints
+- Appropriate indexes
+- Timestamps
+- Validation
+- Row Level Security
+- Role-specific permissions
+- Database migrations
+
+Store uploaded images and evidence securely.
+
+Do not store unnecessary personal information.
+
+# 25. INITIAL DEMONSTRATION REGION
+
+Configure Cuttack, Odisha, India as the initial demonstration region.
+
+Include:
+- Cuttack urban area
+- Surrounding rural settlements
+- Mahanadi river system
+- Kathajodi river system
+- Roads and transportation
+- Hospitals
+- Emergency facilities
+- Schools
+- Water bodies
+- Vulnerable areas
+
+Use publicly available geographical information where possible.
+
+Do not invent exact flood boundaries, hospital capacity, traffic conditions, population counts or live sensor readings.
+
+For unavailable information, use clearly marked illustrative sample data.
+
+Create a demonstration disaster scenario involving heavy rainfall, possible flooding, road disruption and emergency medical access.
+
+Demonstrate the full workflow:
+
+Hazard observation
+→ Mathematical assessment
+→ Risk mapping
+→ Digital twin update
+→ Citizen report submission
+→ Report verification
+→ Emergency route optimization
+→ Hospital coordination
+→ Recovery prioritization
+→ Resilience reassessment
+
+# 26. COMPLETE USER EXPERIENCE
+
+The application must have:
+
+- Login and registration
+- Role-specific dashboards
+- Persistent sidebar
+- Global search
+- Geographical search
+- Notifications
+- Interactive filters
+- Map controls
+- Data tables
+- Charts
+- Scenario creation
+- Report submission
+- File uploads
+- Export functionality
+- User settings
+- Responsive layouts
+
+All buttons must perform real actions.
+
+All forms must validate inputs.
+
+All pages must have meaningful content.
+
+Every major module must be interconnected.
+
+# 27. IMPLEMENTATION PHASES
+
+Develop the project in the following sequence.
+
+PHASE 1 — APPLICATION FOUNDATION
+- Complete navigation
+- Design system
+- Authentication
+- Database
+- Role-based access
+- Main dashboard
+
+PHASE 2 — GEOSPATIAL INTELLIGENCE
+- Interactive GIS
+- Geographic layers
+- Risk mapping
+- Vulnerability mapping
+- Digital twin foundation
+
+PHASE 3 — MATHEMATICAL INTELLIGENCE
+- Bayesian fusion
+- Kalman filtering
+- Differential models
+- Monte Carlo
+- Graph algorithms
+- Model uncertainty
+
+PHASE 4 — HAZARD INTELLIGENCE
+- Multi-hazard monitoring
+- Cascading hazards
+- Environmental analysis
+- Climate resilience
+
+PHASE 5 — RESILIENCE OPERATIONS
+- Ambulance optimization
+- Hospital coordination
+- Evacuation
+- Shelter management
+- Infrastructure recovery
+
+PHASE 6 — CITIZEN INTELLIGENCE
+- Citizen reporting
+- Evidence management
+- Verification
+- Notifications
+
+PHASE 7 — SELF-HEALING SYSTEM
+- Service monitoring
+- Fault detection
+- Recovery workflows
+- Infrastructure regeneration intelligence
+
+PHASE 8 — ADVANCED ANALYTICS
+- Simulation laboratory
+- Resilience index
+- Reports
+- Export functionality
+
+PHASE 9 — TESTING AND FINAL INTEGRATION
+- Functional testing
+- Security checks
+- Database verification
+- Responsive testing
+- Cross-module integration
+
+# 28. QUALITY REQUIREMENTS
+
+This is a complete software engineering project.
+
+Mandatory requirements:
+
+1. Do not create a static prototype.
+2. Do not use non-functional buttons.
+3. Do not use placeholder pages for core modules.
+4. Do not fabricate live information.
+5. Do not hardcode dashboard statistics as if they were real.
+6. Use persistent database records.
+7. Implement actual mathematical calculations.
+8. Make maps interactive.
+9. Make charts respond to data and filters.
+10. Connect modules through shared data.
+11. Implement secure role-based access.
+12. Provide loading, empty, error and success states.
+13. Include realistic demonstration data.
+14. Include explanations for mathematical models.
+15. Make the application responsive.
+16. Ensure that the project can be demonstrated without external paid APIs.
+17. Build a modular, maintainable architecture.
+18. Ensure all important actions are auditable.
+
+# 29. FINAL EXPECTED PRODUCT
+
+The finished application should resemble a professional integrated planetary resilience intelligence platform.
+
+A user should be able to:
+
+- Open the command centre.
+- Select a geographical region.
+- Examine active and historical hazards.
+- Visualize vulnerability on a GIS map.
+- Explore the 4D digital twin.
+- Run mathematical hazard verification.
+- Simulate a disaster.
+- Analyse cascading consequences.
+- Submit and verify citizen reports.
+- Optimize an ambulance route.
+- Identify an appropriate hospital.
+- Plan evacuation.
+- Assess environmental conditions.
+- Monitor infrastructure.
+- Examine self-healing system events.
+- Prioritize recovery.
+- Generate scientific reports.
+
+All these functions must be integrated into one coherent platform.
+
+The result should be suitable for a high-level school innovation exhibition, scientific demonstration, interdisciplinary research project and future development into a scalable disaster resilience platform.
+
+## FINAL DEVELOPMENT INSTRUCTION
+
+Start by creating the complete application architecture and database schema.
+
+Then implement the application module by module.
+
+Do not stop after creating the homepage or dashboard.
+
+Prioritize functional correctness, scientific transparency, mathematical implementation, geospatial accuracy, security, integration and professional presentation.
+
+At the end, perform a complete application audit and resolve all critical errors.
+
+Build PRITHVI as a genuine working software platform, not merely a design concept.
+
+**PRITHVI — Predict. Protect. Prepare. Rebuild.**

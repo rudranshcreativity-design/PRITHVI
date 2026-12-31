@@ -1,0 +1,6 @@
+{
+  "name": "PRITHVI",
+  "description": "Predictive Resilience through Intelligent Threat-Hazard analysis, Vulnerability mapping and Intervention — An Integrated Multi-Hazard, Geospatial and Environmental Resilience Intelligence Platform.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

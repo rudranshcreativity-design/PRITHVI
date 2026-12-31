@@ -1,0 +1,24 @@
+{
+  "name": "PRITHVI — Emergency & Resilience",
+  "short_name": "PRITHVI SOS",
+  "description": "Location-aware hazard alerts, one-step emergency SOS, and direct dispatch to family, police, hospital, and disaster authorities.",
+  "start_url": "/?portal=citizen",
+  "display": "standalone",
+  "background_color": "#060A13",
+  "theme_color": "#E11D48",
+  "orientation": "portrait-primary",
+  "shortcuts": [
+    {
+      "name": "One-Step SOS Emergency",
+      "short_name": "SOS Now",
+      "description": "Open instant one-step SOS dispatch immediately without login",
+      "url": "/?sos=1"
+    },
+    {
+      "name": "Citizen Safety Portal",
+      "short_name": "Safety Alerts",
+      "description": "Check live local hazards, shelters, and advisories",
+      "url": "/?portal=citizen"
+    }
+  ]
+}

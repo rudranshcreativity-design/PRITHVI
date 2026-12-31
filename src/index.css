@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #060a13;
+  --bg-surface: #0b1120;
+  --bg-elevated: #111a2e;
+  --border-hairline: #1e2b44;
+  --accent-sky: #0ea5e9;
+  --accent-teal: #14b8a6;
+  --accent-amber: #f59e0b;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #060a13;
+  color: #f1f5f9;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle tactical grid backdrop for dashboard depth */
+.prithvi-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.08), transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(20, 184, 166, 0.06), transparent 36%),
+    linear-gradient(rgba(30, 43, 68, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 43, 68, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060a13;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2b44;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334a73;
+}
+
+/* Leaflet dark mode map harmony using free OpenStreetMap tiles */
+.leaflet-container {
+  background: #07101f;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(190deg) saturate(0.76) brightness(0.86) contrast(1.08);
+}
+
+.leaflet-control-attribution {
+  background: rgba(6, 10, 19, 0.85) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+  border-color: #1e2b44 !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #111a2e !important;
+  color: #38bdf8 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0b1120;
+  color: #f1f5f9;
+  border: 1px solid #1e2b44;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.leaflet-popup-tip {
+  background: #0b1120;
+  border: 1px solid #1e2b44;
+}
+
+/* Range inputs */
+input[type="range"] {
+  accent-color: #0ea5e9;
+}
+
+/* Compositor-only premium animations */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes voiceWave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.voice-bar {
+  transform-origin: center;
+  animation: voiceWave 0.9s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(8, 14, 28, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Crisp executive dark obsidian surface — sharp contrast, zero muddy blur behind charts & metrics */
+.prithvi-panel {
+  background: linear-gradient(165deg, rgba(12, 20, 38, 0.94) 0%, rgba(8, 14, 28, 0.97) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px -18px rgba(0, 0, 0, 0.82);
+  contain: layout style;
+}
+
+.prithvi-panel-head {
+  background: rgba(6, 11, 22, 0.72);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.prithvi-card-hover {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+.prithvi-card-hover:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 36px -18px rgba(14, 165, 233, 0.28);
+}
+
+/* Refined crisp data tables */
+table thead th {
+  letter-spacing: 0.02em;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+table tbody tr {
+  transition: background-color 140ms ease;
+}
+table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-fade-up,
+  .animate-drawer-in,
+  .animate-modal-reveal,
+  .animate-float-slow,
+  .voice-bar {
+    animation: none !important;
+  }
+  .prithvi-card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Print layout for research report export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+}

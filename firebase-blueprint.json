@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated PRITHVI user profile without sensitive PII leakage.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "disaster_authority",
+            "district_admin",
+            "emergency_response",
+            "hospital_admin",
+            "env_researcher",
+            "citizen",
+            "research_viewer"
+          ]
+        },
+        "regionId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "CitizenReport": {
+      "title": "Citizen Report",
+      "description": "Community-submitted hazard observation with privacy minimization and verification metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "description": { "type": "string", "minLength": 12, "maxLength": 600 },
+        "locality": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "severity": { "type": "string", "enum": ["Low", "Moderate", "High", "Urgent"] },
+        "anonymous": { "type": "boolean" },
+        "hasPhoto": { "type": "boolean" },
+        "consentGiven": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Submitted",
+            "Under verification",
+            "Verified",
+            "Forwarded to authority",
+            "Action initiated",
+            "Resolved",
+            "Rejected"
+          ]
+        },
+        "evidenceConfidence": { "type": "number" },
+        "responsePriority": { "type": "number" },
+        "verificationNotes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "category",
+        "description",
+        "locality",
+        "lat",
+        "lng",
+        "severity",
+        "consentGiven",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AlertRecord": {
+      "title": "Alert Record",
+      "description": "Configurable early-warning alert requiring authorized review before public dispatch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "regionName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "hazardCategory": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "severity": { "type": "string", "enum": ["Informational", "Advisory", "Watch", "Warning", "Critical"] },
+        "message": { "type": "string", "minLength": 6, "maxLength": 600 },
+        "thresholdRule": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Draft", "Awaiting Approval", "Active", "Acknowledged", "Resolved"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "regionName", "hazardCategory", "severity", "message", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "RecoveryTask": {
+      "title": "Recovery Task",
+      "description": "Infrastructure recovery recommendation with explicit human approval status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assetName": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "assetType": { "type": "string", "maxLength": 40 },
+        "regionId": { "type": "string", "maxLength": 64 },
+        "damageLevel": { "type": "string", "enum": ["Minor", "Moderate", "Severe", "Critical"] },
+        "priorityScore": { "type": "number" },
+        "estimatedCostInr": { "type": "number" },
+        "restorationProgress": { "type": "number" },
+        "approvalStatus": { "type": "string", "enum": ["Pending Review", "Approved", "In Progress", "Completed"] },
+        "recommendedAction": { "type": "string", "maxLength": 400 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "assetName", "assetType", "regionId", "damageLevel", "priorityScore", "approvalStatus", "ownerUid", "updatedAt"]
+    },
+    "AuditEvent": {
+      "title": "Audit Event",
+      "description": "Append-only governance log recording administrative and verification actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorRole": { "type": "string", "maxLength": 48 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "target": { "type": "string", "maxLength": 120 },
+        "outcome": { "type": "string", "enum": ["Success", "Denied", "Escalated"] },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorRole", "action", "target", "outcome", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated public profile and role metadata (no email/phone PII exposed)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner/admin isolated private contact records."
+    },
+    "/citizen_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CitizenReport" },
+      "description": "Community-submitted hazard reports with verification workflow and privacy minimization."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/AlertRecord" },
+      "description": "Early-warning alerts controlled by authorized reviewers."
+    },
+    "/recovery_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/RecoveryTask" },
+      "description": "Infrastructure regeneration recommendations requiring human approval."
+    },
+    "/audit_logs/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Append-only governance and security audit events."
+    }
+  }
+}

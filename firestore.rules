@@ -1,0 +1,319 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Helper Primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() &&
+        request.auth.token.email == 'rudranshcreativity@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ---- Validation Blueprints (called on BOTH create and update) ----
+    function isValidUserProfile(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.uid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        data.role in [
+          'super_admin',
+          'disaster_authority',
+          'district_admin',
+          'emergency_response',
+          'hospital_admin',
+          'env_researcher',
+          'citizen',
+          'research_viewer'
+        ] &&
+        (!('regionId' in data) || (data.regionId is string && data.regionId.size() <= 64)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCitizenReport(data) {
+      return data.id is string && isValidId(data.id) &&
+        data.authorUid is string && isValidId(data.authorUid) &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 48 &&
+        data.description is string && data.description.size() >= 12 && data.description.size() <= 600 &&
+        data.locality is string && data.locality.size() >= 3 && data.locality.size() <= 120 &&
+        data.lat is number && data.lat >= -90 && data.lat <= 90 &&
+        data.lng is number && data.lng >= -180 && data.lng <= 180 &&
+        data.severity in ['Low', 'Moderate', 'High', 'Urgent'] &&
+        data.anonymous is bool &&
+        data.hasPhoto is bool &&
+        data.consentGiven == true &&
+        data.status in [
+          'Submitted',
+          'Under verification',
+          'Verified',
+          'Forwarded to authority',
+          'Action initiated',
+          'Resolved',
+          'Rejected'
+        ] &&
+        data.evidenceConfidence is number && data.evidenceConfidence >= 0 && data.evidenceConfidence <= 1 &&
+        data.responsePriority is number && data.responsePriority >= 0 && data.responsePriority <= 1 &&
+        (!('verificationNotes' in data) || (data.verificationNotes is string && data.verificationNotes.size() <= 400)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAlert(data) {
+      return data.id is string && isValidId(data.id) &&
+        data.title is string && data.title.size() >= 4 && data.title.size() <= 160 &&
+        data.regionName is string && data.regionName.size() >= 2 && data.regionName.size() <= 120 &&
+        data.hazardCategory is string && data.hazardCategory.size() >= 2 && data.hazardCategory.size() <= 48 &&
+        data.severity in ['Informational', 'Advisory', 'Watch', 'Warning', 'Critical'] &&
+        data.message is string && data.message.size() >= 6 && data.message.size() <= 600 &&
+        (!('thresholdRule' in data) || (data.thresholdRule is string && data.thresholdRule.size() <= 200)) &&
+        data.status in ['Draft', 'Awaiting Approval', 'Active', 'Acknowledged', 'Resolved'] &&
+        data.createdBy is string && isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRecoveryTask(data) {
+      return data.id is string && isValidId(data.id) &&
+        data.assetName is string && data.assetName.size() >= 3 && data.assetName.size() <= 160 &&
+        data.assetType is string && data.assetType.size() >= 2 && data.assetType.size() <= 40 &&
+        data.regionId is string && data.regionId.size() <= 64 &&
+        data.damageLevel in ['Minor', 'Moderate', 'Severe', 'Critical'] &&
+        data.priorityScore is number && data.priorityScore >= 0 && data.priorityScore <= 100 &&
+        (!('estimatedCostInr' in data) || (data.estimatedCostInr is number && data.estimatedCostInr >= 0)) &&
+        (!('restorationProgress' in data) || (data.restorationProgress is number && data.restorationProgress >= 0 && data.restorationProgress <= 100)) &&
+        data.approvalStatus in ['Pending Review', 'Approved', 'In Progress', 'Completed'] &&
+        (!('recommendedAction' in data) || (data.recommendedAction is string && data.recommendedAction.size() <= 400)) &&
+        data.ownerUid is string && isValidId(data.ownerUid) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditEvent(data) {
+      return data.id is string && isValidId(data.id) &&
+        data.actorUid is string && isValidId(data.actorUid) &&
+        data.actorRole is string && data.actorRole.size() >= 2 && data.actorRole.size() <= 48 &&
+        data.action is string && data.action.size() >= 2 && data.action.size() <= 64 &&
+        data.target is string && data.target.size() <= 120 &&
+        data.outcome in ['Success', 'Denied', 'Escalated'] &&
+        (!('details' in data) || (data.details is string && data.details.size() <= 400)) &&
+        data.createdAt is timestamp;
+    }
+
+    // ---- Admins Registry (Read-only from client) ----
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isBootstrappedAdmin());
+      allow list, write: if false;
+    }
+
+    // ---- Users (Owner/Admin isolated) ----
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'displayName', 'role', 'regionId', 'createdAt', 'updatedAt']) &&
+        incoming().uid == request.auth.uid &&
+        incoming().role == 'citizen' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'regionId', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // Strictly isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create, update: if isVerified() && isValidId(userId) && isValidId(docId) && isOwner(userId) &&
+          incoming().keys().hasOnly(['email', 'phone', 'updatedAt']) &&
+          incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // ---- Citizen Reports ----
+    match /citizen_reports/{reportId} {
+      allow get: if isValidId(reportId) && (
+        isAdmin() ||
+        (isSignedIn() && resource.data.authorUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.authorUid == request.auth.uid);
+
+      allow create: if isVerified() &&
+        isValidId(reportId) &&
+        isValidCitizenReport(incoming()) &&
+        incoming().keys().hasAll([
+          'id', 'authorUid', 'category', 'description', 'locality', 'lat', 'lng',
+          'severity', 'anonymous', 'hasPhoto', 'consentGiven', 'status',
+          'evidenceConfidence', 'responsePriority', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'id', 'authorUid', 'category', 'description', 'locality', 'lat', 'lng',
+          'severity', 'anonymous', 'hasPhoto', 'consentGiven', 'status',
+          'evidenceConfidence', 'responsePriority', 'verificationNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().id == reportId &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().status == 'Submitted' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(reportId) &&
+        isValidCitizenReport(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().status != 'Resolved' &&
+            existing().status != 'Rejected' &&
+            existing().authorUid == request.auth.uid &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['description', 'locality', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // ---- Alerts ----
+    match /alerts/{alertId} {
+      allow get: if isValidId(alertId) && (isAdmin() || resource.data.status == 'Active');
+      allow list: if isAdmin() || (isSignedIn() && resource.data.status == 'Active');
+
+      allow create: if isAdmin() &&
+        isValidId(alertId) &&
+        isValidAlert(incoming()) &&
+        incoming().keys().hasAll([
+          'id', 'title', 'regionName', 'hazardCategory', 'severity', 'message',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'id', 'title', 'regionName', 'hazardCategory', 'severity', 'message',
+          'thresholdRule', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().id == alertId &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(alertId) &&
+        isValidAlert(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'severity', 'message', 'updatedAt']);
+
+      allow delete: if isValidId(alertId) && isAdmin();
+    }
+
+    // ---- Recovery Tasks (Human-authorized infrastructure regeneration) ----
+    match /recovery_tasks/{taskId} {
+      allow get: if isValidId(taskId) && (isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isAdmin() &&
+        isValidId(taskId) &&
+        isValidRecoveryTask(incoming()) &&
+        incoming().keys().hasAll([
+          'id', 'assetName', 'assetType', 'regionId', 'damageLevel',
+          'priorityScore', 'approvalStatus', 'ownerUid', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'id', 'assetName', 'assetType', 'regionId', 'damageLevel',
+          'priorityScore', 'estimatedCostInr', 'restorationProgress',
+          'approvalStatus', 'recommendedAction', 'ownerUid', 'updatedAt'
+        ]) &&
+        incoming().id == taskId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(taskId) &&
+        isValidRecoveryTask(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'approvalStatus', 'restorationProgress', 'recommendedAction', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(taskId) && isAdmin();
+    }
+
+    // ---- Audit Logs (Append-only) ----
+    match /audit_logs/{eventId} {
+      allow get: if isValidId(eventId) && (isAdmin() || (isSignedIn() && resource.data.actorUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.actorUid == request.auth.uid);
+
+      allow create: if isVerified() &&
+        isValidId(eventId) &&
+        isValidAuditEvent(incoming()) &&
+        incoming().keys().hasAll(['id', 'actorUid', 'actorRole', 'action', 'target', 'outcome', 'createdAt']) &&
+        incoming().keys().hasOnly(['id', 'actorUid', 'actorRole', 'action', 'target', 'outcome', 'details', 'createdAt']) &&
+        incoming().id == eventId &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // Connection check doc
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+  }
+}
